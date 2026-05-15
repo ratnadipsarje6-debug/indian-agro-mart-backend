@@ -1,0 +1,21 @@
+{
+  "name": "indian-agro-mart-backend",
+  "version": "1.0.0",
+  "description": "Backend for Indian Agro Mart using Node.js, Express, MongoDB, and Mongoose.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.5",
+    "dotenv": "^10.0.0",
+    "express": "^4.18.2",
+    "mongoose": "^7.0.4",
+    "nodemailer": "^8.0.7"
+  },
+  "devDependencies": {
+    "nodemon": "^2.0.22"
+  }
+}
