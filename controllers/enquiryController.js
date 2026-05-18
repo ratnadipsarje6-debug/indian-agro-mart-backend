@@ -40,7 +40,7 @@ const createEnquiry = async (req, res, next) => {
     <p><strong>Phone:</strong> ${phone}</p>
     <p><strong>Product:</strong> ${product}</p>
     <p><strong>Message:</strong> ${message}</p>
-  `
+  `,
       });
 
     } catch (mailError) {
