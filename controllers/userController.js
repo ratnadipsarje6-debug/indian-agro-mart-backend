@@ -58,7 +58,7 @@ const loginUser = async (req, res, next) => {
       res.status(401);
       return next(new Error('Invalid credentials'));
     }
-    // In a real application you would return a JWT or session token
+
     res.json({
       _id: user._id,
       name: user.name,

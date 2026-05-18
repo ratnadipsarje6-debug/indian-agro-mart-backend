@@ -28,21 +28,25 @@ const createEnquiry = async (req, res, next) => {
         pass: process.env.EMAIL_PASS,
       },
     });
-
-    await transporter.sendMail({
-      from: process.env.EMAIL_USER,
-      to: 'indiaagromart24@gmail.com',
-      subject: 'New Enquiry Received',
-      html: `
+    try {
+      await transporter.sendMail({
+        from: process.env.EMAIL_USER,
+        to: 'indiaagromart24@gmail.com',
+        subject: 'New Enquiry Received',
+        html: `
     <h2>New Enquiry</h2>
     <p><strong>Name:</strong> ${name}</p>
     <p><strong>Email:</strong> ${email}</p>
     <p><strong>Phone:</strong> ${phone}</p>
     <p><strong>Product:</strong> ${product}</p>
     <p><strong>Message:</strong> ${message}</p>
-    .
-  `,
-    });
+  `
+      });
+
+    } catch (mailError) {
+      console.log('Email failed but enquiry saved:', mailError.message);
+    }
+
     res.status(201).json(createdEnquiry);
   } catch (err) {
     next(err);
